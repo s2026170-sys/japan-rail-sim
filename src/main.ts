@@ -56,7 +56,7 @@ async function start(outer: Track, inner: Track, proj: LocalProjection, startInd
   }
   loading.textContent = 'Loading city and trackside scenery';
   const scenery = await Promise.allSettled([loadJson<BuildingFootprint[]>(asset('data/buildings.json')), loadJson<CorridorData>(asset('data/corridor.json'))]);
-  //if (scenery[0].status === 'fulfilled') world.addBuildings(scenery[0].value); else console.warn('Building layer unavailable', scenery[0].reason);
+  if (scenery[0].status === 'fulfilled') world.addBuildings(scenery[0].value); else console.warn('Building layer unavailable', scenery[0].reason);
   await yieldUi();
   if (scenery[1].status === 'fulfilled') world.addCorridor(scenery[1].value); else console.warn('Corridor layer unavailable', scenery[1].reason);
   const composer = world.createComposer(renderer, camera);
